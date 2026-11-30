@@ -28,6 +28,18 @@ jobs:
       - name: Baixar arquivos
         uses: actions/checkout@v4
 
+      # Cria o chave.js usando o Secret GEMINI_KEY (a chave não fica no código)
+      - name: Criar chave do Gemini
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          if [ -n "$GEMINI_KEY" ]; then
+            echo "var chaveGemini = \"$GEMINI_KEY\";" > pokedex/chave.js
+            echo "chave.js criado"
+          else
+            echo "Secret GEMINI_KEY nao cadastrado - o chat vai ficar sem chave"
+          fi
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
