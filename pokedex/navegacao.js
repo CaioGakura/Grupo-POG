@@ -1,4 +1,4 @@
-var chaveGemini = atob("QVEuQWI4Uk42SVVQNUI5ZEZDbUYwZmtiT0xPVXU0cklNNVdaUXYtX0w0ZEVhRXo3bldnRkE=");
+// A chave do Gemini fica no arquivo chave.js (que não vai para o GitHub)
 
         async function buscarPokemon() {
             var input = document.getElementById("campoBusca");
@@ -7,12 +7,36 @@ var chaveGemini = atob("QVEuQWI4Uk42SVVQNUI5ZEZDbUYwZmtiT0xPVXU0cklNNVdaUXYtX0w0
 
             if (!texto) return;
 
-            if (!texto.includes(" ") && !texto.includes("?") && texto.length < 15) {
-                window.location.href = "pokemon.html?nome=" + texto.toLowerCase();
-                return;
+            // Se NÃO tiver "?", pode ser o nome de um Pokémon
+            if (!texto.includes("?")) {
+
+                // A PokeAPI usa hífen no lugar do espaço: "Tapu Koko" vira "tapu-koko"
+                var nomeFormatado = texto.toLowerCase().replaceAll(" ", "-");
+
+                // Pergunta para a PokeAPI se esse Pokémon existe
+                try {
+                    var respostaPokeApi = await fetch("https://pokeapi.co/api/v2/pokemon/" + nomeFormatado);
+
+                    // Se existir, vai para a página do Pokémon
+                    if (respostaPokeApi.ok) {
+                        window.location.href = "pokemon.html?nome=" + nomeFormatado;
+                        return;
+                    }
+                } catch (erro) {
+                    console.log("Erro ao procurar na PokeAPI:", erro);
+                }
+
+                // Se não existir, continua e pergunta para o Gemini
             }
 
             respostaDiv.style.display = "block";
+
+            // Se o arquivo chave.js não existir, avisa em vez de dar erro
+            if (typeof chaveGemini === "undefined") {
+                respostaDiv.innerHTML = "Chave do Gemini não configurada (falta o arquivo chave.js).";
+                return;
+            }
+
             respostaDiv.innerHTML = "Professor Carvalho pensando...";
 
             try {
