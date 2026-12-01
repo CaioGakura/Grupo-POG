@@ -733,8 +733,7 @@ footer img {
 @media (max-width: 380px) {
 
     nav img {
-        width: 25px;
-        max-width: 35px;
+        width: 90px;
     }
 
     .pesquisa-topo {
